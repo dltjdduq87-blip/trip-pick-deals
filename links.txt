@@ -1,0 +1,11 @@
+hotel-seoul|https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&Allianceid=10755347&SID=332350327&trip_sub1=seoul-hotels&trip_sub3=D22169772
+hotel-busan|https://www.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&Allianceid=10755347&SID=332350327&trip_sub1=busan-hotels&trip_sub3=D22169772
+hotel-jeju|https://www.trip.com/hotels/list?city=737&display=Jeju%20City&optionId=737&optionType=City&optionName=Jeju%20City&Allianceid=10755347&SID=332350327&trip_sub1=jeju-hotels&trip_sub3=D22169772
+hotel-osaka|https://www.trip.com/hotels/list?city=219&display=Osaka&optionId=219&optionType=City&optionName=Osaka&Allianceid=10755347&SID=332350327&trip_sub1=osaka-hotels&trip_sub3=D22169772
+hotel-tokyo|https://www.trip.com/hotels/list?city=228&display=Tokyo&optionId=228&optionType=City&optionName=Tokyo&Allianceid=10755347&SID=332350327&trip_sub1=tokyo-hotels&trip_sub3=D22169772
+hotel-manila|https://www.trip.com/hotels/list?city=364&display=City%20of%20Manila&optionId=364&optionType=City&optionName=City%20of%20Manila&Allianceid=10755347&SID=332350327&trip_sub1=manila-hotels&trip_sub3=D22169772
+hotel-cebu|https://www.trip.com/hotels/list?city=35831&display=Cebu%20City&optionId=35831&optionType=City&optionName=Cebu%20City&Allianceid=10755347&SID=332350327&trip_sub1=cebu-hotels&trip_sub3=D22169772
+flights|https://www.trip.com/flights/Seoul-to-Manila/tickets-SEL-MNL?flighttype=S&dcity=SEL&acity=MNL&Allianceid=10755347&SID=332350327&trip_sub1=seoul-manila-flights&trip_sub3=D22169772
+attractions|https://www.trip.com/things-to-do/list?searchkey=219&searchtype=1&Allianceid=10755347&SID=332350327&trip_sub1=osaka-attractions&trip_sub3=D22169772
+esim|https://www.trip.com/sale/w/10229/esim.html?Allianceid=10755347&SID=332350327&trip_sub1=esim&trip_sub3=D22169891
+transfer|https://www.trip.com/airport-transfers/manila/airport-mnl/?Allianceid=10755347&SID=332350327&trip_sub1=manila-airport-transfer&trip_sub3=D22169926

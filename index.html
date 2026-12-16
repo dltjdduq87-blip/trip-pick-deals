@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trip Pick Deals — Filter hotels, flights & tickets by city and travel style</title>
+<meta name="description" content="A short list of Trip.com hotel, flight and attraction searches for Seoul, Busan, Jeju, Osaka, Tokyo, Manila and Cebu — filtered by travel style. Every link opens the live Trip.com search." />
+<meta name="robots" content="index,follow" />
+<meta property="og:title" content="Trip Pick Deals — travel searches worth keeping" />
+<meta property="og:description" content="Hotels, flights and tickets for Korea, Japan and the Philippines, sorted by travel style. Live prices are shown on Trip.com." />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg-soft:#111c2f;
+    --card:#152238;
+    --card-2:#1b2b45;
+    --line:rgba(255,255,255,.10);
+    --ink:#eef4ff;
+    --ink-dim:#a9b8d0;
+    --brand:#3aa0ff;
+    --brand-2:#20d6b8;
+    --warn:#ffc46b;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(4,10,20,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -10%, rgba(58,160,255,.22), transparent 60%),
+      radial-gradient(900px 460px at 92% 0%, rgba(32,214,184,.16), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(12px);
+    background:rgba(11,18,32,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:14px;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;text-decoration:none}
+  .brand .dot{
+    width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;font-size:15px;color:#04121f;font-weight:900
+  }
+  .brand small{display:block;font-weight:500;font-size:11px;color:var(--ink-dim);letter-spacing:.3px}
+  .lang{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+  .lang button{
+    appearance:none;border:0;background:transparent;color:var(--ink-dim);
+    font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer
+  }
+  .lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),#2b7fe0);color:#fff}
+
+  /* hero */
+  .hero{padding:44px 0 18px;display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:start}
+  .eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand-2);font-weight:700;margin:0 0 10px}
+  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  .lede{color:var(--ink-dim);font-size:16px;max-width:52ch;margin:0 0 18px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:12.5px;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.03)}
+  .searchbox{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .searchbox h2{font-size:14px;margin:2px 2px 4px;font-weight:700}
+  .searchbox p{margin:0 2px 10px;font-size:12.5px;color:var(--ink-dim)}
+  .widget{display:flex;justify-content:center;background:rgba(255,255,255,.03);border-radius:12px;padding:6px;min-height:336px;overflow:hidden}
+  .widget iframe{border:0;width:100%;max-width:340px;height:330px;border-radius:10px;background:#fff}
+  .fallback{margin:10px 2px 0;font-size:12.5px;color:var(--ink-dim)}
+  .fallback a{color:var(--brand);text-decoration:none;font-weight:600}
+
+  /* filters */
+  .filters{position:sticky;top:62px;z-index:30;margin:26px 0 18px;padding:14px 0 12px;background:linear-gradient(180deg,rgba(11,18,32,.96),rgba(11,18,32,.82));border-bottom:1px solid var(--line)}
+  .frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .frow + .frow{margin-top:9px}
+  .flabel{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-dim);font-weight:700;min-width:74px}
+  .chip{
+    appearance:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    color:var(--ink-dim);background:rgba(255,255,255,.04);border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px;transition:.15s ease
+  }
+  .chip:hover{color:var(--ink);border-color:rgba(58,160,255,.5)}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg,rgba(58,160,255,.9),rgba(32,214,184,.85));color:#04121f;border-color:transparent}
+  .count{margin-left:auto;font-size:12.5px;color:var(--ink-dim)}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 0 10px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+    display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+    transition:transform .16s ease,border-color .16s ease
+  }
+  .card:hover{transform:translateY(-2px);border-color:rgba(58,160,255,.45)}
+  .card.hide{display:none}
+  .card .top{display:flex;align-items:flex-start;gap:10px}
+  .icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(58,160,255,.16);border:1px solid rgba(58,160,255,.28)}
+  .card h3{margin:0;font-size:16.5px;letter-spacing:-.2px}
+  .card .sub{margin:2px 0 0;font-size:12.5px;color:var(--ink-dim)}
+  .card p.desc{margin:0;font-size:13.5px;color:#c7d4e8;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--brand-2);background:rgba(32,214,184,.10);border:1px solid rgba(32,214,184,.25);padding:4px 8px;border-radius:7px}
+  .tag.alt{color:#ffd08a;background:rgba(255,196,107,.10);border-color:rgba(255,196,107,.25)}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    text-decoration:none;font-weight:700;font-size:13.5px;
+    padding:11px 14px;border-radius:11px;
+    background:linear-gradient(135deg,#3aa0ff,#2b7fe0);color:#fff;
+    border:1px solid rgba(255,255,255,.12)
+  }
+  .cta:hover{filter:brightness(1.06)}
+  .cta.ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}
+  .cta small{font-weight:600;opacity:.85}
+
+  /* notes */
+  section.note{margin:30px 0 0;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+  section.note h2{font-size:16px;margin:0 0 8px}
+  section.note p{margin:0 0 8px;font-size:13.5px;color:#c7d4e8}
+  section.note p:last-child{margin-bottom:0}
+  .disclosure{border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.07)}
+  .disclosure h2{color:var(--warn)}
+  footer.site{margin:34px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;padding-top:30px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .filters{position:static}
+    .flabel{min-width:auto}
+    .count{width:100%;margin-left:0}
+    header.site{position:static}
+    .bar{height:auto;padding:12px 0;flex-wrap:wrap;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <span class="dot">✈</span>
+      <span>Trip Pick Deals
+        <small data-en="city + travel-style filter" data-ko="도시·여행스타일 필터">city + travel-style filter</small>
+      </span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+      <button type="button" data-setlang="ko" aria-pressed="false">KO</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow" data-en="Korea · Japan · Philippines" data-ko="한국 · 일본 · 필리핀">Korea · Japan · Philippines</p>
+      <h1 data-en="Skip the 40 tabs. Start from a decent shortlist." data-ko="탭 40개 대신, 쓸 만한 후보부터.">
+        Skip the 40 tabs. Start from a decent shortlist.
+      </h1>
+      <p class="lede" data-en="Pick a city, pick a travel style, and open the live search on Trip.com. This page only sorts the searches — hotels, flights and tickets are searched and priced on Trip.com."
+         data-ko="도시를 고르고 여행 스타일을 고르면 트립닷컴 실시간 검색으로 넘어갑니다. 이 페이지는 검색을 정리해 둔 곳이고, 숙소·항공·티켓 검색과 가격은 트립닷컴에서 이뤄집니다.">
+        Pick a city, pick a travel style, and open the live search on Trip.com. This page only sorts the searches — hotels, flights and tickets are searched and priced on Trip.com.
+      </p>
+      <div class="pillrow">
+        <span class="pill" data-en="7 cities" data-ko="도시 7곳">7 cities</span>
+        <span class="pill" data-en="4 travel styles" data-ko="여행 스타일 4종">4 travel styles</span>
+        <span class="pill" data-en="No prices shown here — live rates on Trip.com" data-ko="여기엔 가격 없음 — 실시간 요금은 트립닷컴">No prices shown here — live rates on Trip.com</span>
+      </div>
+    </div>
+
+    <aside class="searchbox">
+      <h2 data-en="Search hotels on Trip.com" data-ko="트립닷컴에서 숙소 검색">Search hotels on Trip.com</h2>
+      <p data-en="Official Trip.com partner search box — type a city, pick dates, search." data-ko="트립닷컴 공식 파트너 검색창 — 도시와 날짜를 넣고 검색하세요.">Official Trip.com partner search box — type a city, pick dates, search.</p>
+      <div class="widget" id="widget">
+        <iframe id="tripWidget" title="Trip.com hotel search" loading="lazy" scrolling="no" frameborder="0"
+          src="https://www.trip.com/partners/ad/S22169744?Allianceid=10755347&SID=332350327&trip_sub1="></iframe>
+      </div>
+      <p class="fallback" data-en="Widget not loading? <a href=&quot;https://www.trip.com/hotels/list?city=274&amp;display=Seoul&amp;optionId=274&amp;optionType=City&amp;optionName=Seoul&amp;Allianceid=10755347&amp;SID=332350327&amp;trip_sub1=seoul-hotels&amp;trip_sub3=D22169772&quot; target=&quot;_blank&quot; rel=&quot;sponsored noopener&quot;>Open the Trip.com hotel search directly →</a>"
+         data-ko="위젯이 안 뜨면 <a href=&quot;https://www.trip.com/hotels/list?city=274&amp;display=Seoul&amp;optionId=274&amp;optionType=City&amp;optionName=Seoul&amp;Allianceid=10755347&amp;SID=332350327&amp;trip_sub1=seoul-hotels&amp;trip_sub3=D22169772&quot; target=&quot;_blank&quot; rel=&quot;sponsored noopener&quot;>트립닷컴 숙소 검색 바로 열기 →</a>">
+        Widget not loading? <a href="https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&Allianceid=10755347&SID=332350327&trip_sub1=seoul-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener">Open the Trip.com hotel search directly →</a>
+      </p>
+    </aside>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="frow">
+      <span class="flabel" data-en="Region" data-ko="지역">Region</span>
+      <button class="chip" type="button" data-filter="region" data-value="all" aria-pressed="true" data-en="All" data-ko="전체">All</button>
+      <button class="chip" type="button" data-filter="region" data-value="korea" aria-pressed="false" data-en="Korea" data-ko="한국">Korea</button>
+      <button class="chip" type="button" data-filter="region" data-value="japan" aria-pressed="false" data-en="Japan" data-ko="일본">Japan</button>
+      <button class="chip" type="button" data-filter="region" data-value="philippines" aria-pressed="false" data-en="Philippines" data-ko="필리핀">Philippines</button>
+      <button class="chip" type="button" data-filter="region" data-value="global" aria-pressed="false" data-en="Anywhere" data-ko="어디서나">Anywhere</button>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-en="Style" data-ko="스타일">Style</span>
+      <button class="chip" type="button" data-filter="style" data-value="all" aria-pressed="true" data-en="All" data-ko="전체">All</button>
+      <button class="chip" type="button" data-filter="style" data-value="budget" aria-pressed="false" data-en="Budget" data-ko="가성비">Budget</button>
+      <button class="chip" type="button" data-filter="style" data-value="transit" aria-pressed="false" data-en="Station / transit" data-ko="역·이동">Station / transit</button>
+      <button class="chip" type="button" data-filter="style" data-value="boutique" aria-pressed="false" data-en="Boutique &amp; view" data-ko="부티크·뷰">Boutique &amp; view</button>
+      <button class="chip" type="button" data-filter="style" data-value="attractions" aria-pressed="false" data-en="Attractions &amp; eSIM" data-ko="관광·eSIM">Attractions &amp; eSIM</button>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <div class="grid" id="grid">
+
+    <article class="card" data-region="korea" data-style="transit boutique">
+      <div class="top">
+        <span class="icon">🏙️</span>
+        <div>
+          <h3 data-en="Seoul" data-ko="서울">Seoul</h3>
+          <p class="sub" data-en="Myeongdong · Hongdae · Gangnam" data-ko="명동 · 홍대 · 강남">Myeongdong · Hongdae · Gangnam</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Three districts, three moods. Myeongdong for shopping and easy subway access, Hongdae for nightlife and cheap eats, Gangnam for business and upscale dining. Open the city list and use the district filter."
+         data-ko="세 권역, 세 가지 결. 명동은 쇼핑과 지하철 이동, 홍대는 밤 문화와 가성비 식당, 강남은 출장과 고급 다이닝에 맞습니다. 도시 목록을 연 뒤 지역 필터를 쓰세요.">
+        Three districts, three moods. Myeongdong for shopping and easy subway access, Hongdae for nightlife and cheap eats, Gangnam for business and upscale dining. Open the city list and use the district filter.
+      </p>
+      <div class="tags"><span class="tag">transit</span><span class="tag">shopping</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&Allianceid=10755347&SID=332350327&trip_sub1=seoul-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="korea" data-style="boutique budget">
+      <div class="top">
+        <span class="icon">🌊</span>
+        <div>
+          <h3 data-en="Busan" data-ko="부산">Busan</h3>
+          <p class="sub" data-en="Haeundae · Gwangalli · Seomyeon" data-ko="해운대 · 광안리 · 서면">Haeundae · Gwangalli · Seomyeon</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Beach hotels in Haeundae and Gwangalli, transit-friendly stays around Busan Station and Seomyeon. The KTX from Seoul makes it an easy two-night add-on."
+         data-ko="해운대·광안리는 해변 숙소, 부산역·서면은 이동이 편한 숙소가 많습니다. 서울에서 KTX로 1박 2일 붙이기 좋습니다.">
+        Beach hotels in Haeundae and Gwangalli, transit-friendly stays around Busan Station and Seomyeon. The KTX from Seoul makes it an easy two-night add-on.
+      </p>
+      <div class="tags"><span class="tag">sea view</span><span class="tag alt">budget</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&Allianceid=10755347&SID=332350327&trip_sub1=busan-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="korea" data-style="boutique">
+      <div class="top">
+        <span class="icon">🏝️</span>
+        <div>
+          <h3 data-en="Jeju" data-ko="제주">Jeju</h3>
+          <p class="sub" data-en="Jeju City · Seogwipo" data-ko="제주시 · 서귀포">Jeju City · Seogwipo</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Resort and pension stays split between Jeju City (airport, food) and Seogwipo (waterfalls, coast). A rental car makes the island much easier — pick the stay first, then plan the loop."
+         data-ko="리조트·펜션 숙소가 제주시(공항·맛집)와 서귀포(폭포·해안)로 나뉩니다. 렌터카가 있으면 훨씬 편하니 숙소를 먼저 정하고 동선을 짜세요.">
+        Resort and pension stays split between Jeju City (airport, food) and Seogwipo (waterfalls, coast). A rental car makes the island much easier — pick the stay first, then plan the loop.
+      </p>
+      <div class="tags"><span class="tag">resort</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=737&display=Jeju%20City&optionId=737&optionType=City&optionName=Jeju%20City&Allianceid=10755347&SID=332350327&trip_sub1=jeju-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="japan" data-style="attractions transit">
+      <div class="top">
+        <span class="icon">🎡</span>
+        <div>
+          <h3 data-en="Osaka" data-ko="오사카">Osaka</h3>
+          <p class="sub" data-en="Namba · Umeda · USJ area" data-ko="난바 · 우메다 · 유니버설 인근">Namba · Umeda · USJ area</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Base near Namba for food and nightlife, or near Universal Studios Japan if the park is the reason for the trip. Tickets and day passes are bought on the attractions page."
+         data-ko="먹거리와 밤 문화는 난바, 유니버설 스튜디오가 목적이면 공원 인근이 편합니다. 입장권과 패스는 관광·티켓 페이지에서 구매합니다.">
+        Base near Namba for food and nightlife, or near Universal Studios Japan if the park is the reason for the trip. Tickets and day passes are bought on the attractions page.
+      </p>
+      <div class="tags"><span class="tag">USJ</span><span class="tag">food</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=219&display=Osaka&optionId=219&optionType=City&optionName=Osaka&Allianceid=10755347&SID=332350327&trip_sub1=osaka-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="japan" data-style="attractions">
+      <div class="top">
+        <span class="icon">🎟️</span>
+        <div>
+          <h3 data-en="Osaka tickets &amp; attractions" data-ko="오사카 티켓·관광">Osaka tickets &amp; attractions</h3>
+          <p class="sub" data-en="Universal Studios Japan · passes · day tours" data-ko="유니버설 스튜디오 재팬 · 패스 · 데이투어">Universal Studios Japan · passes · day tours</p>
+        </div>
+      </div>
+      <p class="desc" data-en="The attractions list for Osaka, where USJ entry tickets, Express passes and city day tours are sold. Compare the date and the pass type on Trip.com before booking — prices move with the date."
+         data-ko="유니버설 스튜디오 입장권, 익스프레스 패스, 시내 데이투어가 있는 오사카 관광 목록입니다. 날짜별로 가격이 달라지니 트립닷컴에서 날짜와 패스 종류를 함께 비교하세요.">
+        The attractions list for Osaka, where USJ entry tickets, Express passes and city day tours are sold. Compare the date and the pass type on Trip.com before booking — prices move with the date.
+      </p>
+      <div class="tags"><span class="tag">tickets</span></div>
+      <a class="cta" href="https://www.trip.com/things-to-do/list?searchkey=219&searchtype=1&Allianceid=10755347&SID=332350327&trip_sub1=osaka-attractions&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Browse tickets on Trip.com" data-ko="트립닷컴에서 티켓 보기">Browse tickets on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="japan" data-style="boutique transit">
+      <div class="top">
+        <span class="icon">🗼</span>
+        <div>
+          <h3 data-en="Tokyo" data-ko="도쿄">Tokyo</h3>
+          <p class="sub" data-en="Shinjuku · Shibuya · Ueno · Asakusa" data-ko="신주쿠 · 시부야 · 우에노 · 아사쿠사">Shinjuku · Shibuya · Ueno · Asakusa</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Stay near a JR Yamanote line station and most of the city is a short ride away. Ueno and Asakusa are the value end; Shinjuku and Shibuya cost more and put nightlife at the door."
+         data-ko="JR 야마노테선 역 근처에 잡으면 시내 대부분이 짧은 이동거리입니다. 우에노·아사쿠사는 가성비, 신주쿠·시부야는 가격이 높은 대신 밤 문화가 문 앞에 있습니다.">
+        Stay near a JR Yamanote line station and most of the city is a short ride away. Ueno and Asakusa are the value end; Shinjuku and Shibuya cost more and put nightlife at the door.
+      </p>
+      <div class="tags"><span class="tag">city view</span><span class="tag">transit</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=228&display=Tokyo&optionId=228&optionType=City&optionName=Tokyo&Allianceid=10755347&SID=332350327&trip_sub1=tokyo-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="philippines" data-style="transit budget">
+      <div class="top">
+        <span class="icon">🛬</span>
+        <div>
+          <h3 data-en="Manila" data-ko="마닐라">Manila</h3>
+          <p class="sub" data-en="Makati · BGC · Ermita · airport" data-ko="마카티 · BGC · 에르미타 · 공항 인근">Makati · BGC · Ermita · airport</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Most Manila trips are a stopover, so the airport matters. Makati and BGC are the safest walking areas and cost more; Ermita and Pasay are cheaper and closer to NAIA."
+         data-ko="마닐라는 경유지인 경우가 많아 공항 접근성이 중요합니다. 마카티·BGC는 걷기 편하고 안전한 대신 비싸고, 에르미타·파사이는 저렴하고 NAIA 공항에 가깝습니다.">
+        Most Manila trips are a stopover, so the airport matters. Makati and BGC are the safest walking areas and cost more; Ermita and Pasay are cheaper and closer to NAIA.
+      </p>
+      <div class="tags"><span class="tag alt">budget</span><span class="tag">stopover</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=364&display=City%20of%20Manila&optionId=364&optionType=City&optionName=City%20of%20Manila&Allianceid=10755347&SID=332350327&trip_sub1=manila-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="philippines" data-style="budget boutique">
+      <div class="top">
+        <span class="icon">🐬</span>
+        <div>
+          <h3 data-en="Cebu" data-ko="세부">Cebu</h3>
+          <p class="sub" data-en="Cebu City · Mactan · Moalboal" data-ko="세부시티 · 막탄 · 모알보알">Cebu City · Mactan · Moalboal</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Mactan island resorts are minutes from the airport and built for diving and beach days. Cebu City is cheaper and busier; Moalboal is for whale sharks and sardine runs."
+         data-ko="막탄 섬 리조트는 공항에서 몇 분 거리라 다이빙·해변 일정에 맞습니다. 세부시티는 더 저렴하고 번화가이며, 모알보알은 고래상어와 정어리 떼 목적지입니다.">
+        Mactan island resorts are minutes from the airport and built for diving and beach days. Cebu City is cheaper and busier; Moalboal is for whale sharks and sardine runs.
+      </p>
+      <div class="tags"><span class="tag">beach</span><span class="tag alt">budget</span></div>
+      <a class="cta" href="https://www.trip.com/hotels/list?city=35831&display=Cebu%20City&optionId=35831&optionType=City&optionName=Cebu%20City&Allianceid=10755347&SID=332350327&trip_sub1=cebu-hotels&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Check live rates on Trip.com" data-ko="트립닷컴에서 실시간 요금 보기">Check live rates on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="global" data-style="transit budget">
+      <div class="top">
+        <span class="icon">✈️</span>
+        <div>
+          <h3 data-en="Seoul → Manila flights" data-ko="서울 → 마닐라 항공권">Seoul → Manila flights</h3>
+          <p class="sub" data-en="One-way search, SEL → MNL" data-ko="편도 검색, SEL → MNL">One-way search, SEL → MNL</p>
+        </div>
+      </div>
+      <p class="desc" data-en="A one-way fare search for Incheon/Gimpo to Manila. Switch the date and the trip type on the results page to compare the return leg; low-cost and full-service carriers are mixed in the list."
+         data-ko="인천·김포 → 마닐라 편도 항공권 검색입니다. 결과 화면에서 날짜와 여정 종류를 바꿔 왕복까지 비교하세요. 저비용·대형 항공사가 함께 나옵니다.">
+        A one-way fare search for Incheon/Gimpo to Manila. Switch the date and the trip type on the results page to compare the return leg; low-cost and full-service carriers are mixed in the list.
+      </p>
+      <div class="tags"><span class="tag alt">flights</span></div>
+      <a class="cta" href="https://www.trip.com/flights/Seoul-to-Manila/tickets-SEL-MNL?flighttype=S&dcity=SEL&acity=MNL&Allianceid=10755347&SID=332350327&trip_sub1=seoul-manila-flights&trip_sub3=D22169772" target="_blank" rel="sponsored noopener" data-en="Compare fares on Trip.com" data-ko="트립닷컴에서 항공권 비교">Compare fares on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="global" data-style="attractions">
+      <div class="top">
+        <span class="icon">📶</span>
+        <div>
+          <h3 data-en="Travel eSIM &amp; SIM" data-ko="여행 eSIM·유심">Travel eSIM &amp; SIM</h3>
+          <p class="sub" data-en="Japan · Korea · Philippines · global plans" data-ko="일본 · 한국 · 필리핀 · 글로벌 요금제">Japan · Korea · Philippines · global plans</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Data-only eSIM plans by country or region, installed by QR code or in the Trip.com app. Check that your phone supports eSIM (dial *#06# and look for an EID) before buying."
+         data-ko="국가·지역별 데이터 전용 eSIM 요금제로, QR 코드나 트립닷컴 앱으로 설치합니다. 구매 전에 휴대폰이 eSIM을 지원하는지(*#06# 입력 후 EID 표시) 확인하세요.">
+        Data-only eSIM plans by country or region, installed by QR code or in the Trip.com app. Check that your phone supports eSIM (dial *#06# and look for an EID) before buying.
+      </p>
+      <div class="tags"><span class="tag">data</span></div>
+      <a class="cta" href="https://www.trip.com/sale/w/10229/esim.html?Allianceid=10755347&SID=332350327&trip_sub1=esim&trip_sub3=D22169891" target="_blank" rel="sponsored noopener" data-en="See eSIM plans on Trip.com" data-ko="트립닷컴 eSIM 요금제 보기">See eSIM plans on Trip.com</a>
+    </article>
+
+    <article class="card" data-region="philippines" data-style="transit">
+      <div class="top">
+        <span class="icon">🚗</span>
+        <div>
+          <h3 data-en="Manila airport pickup" data-ko="마닐라 공항 픽업">Manila airport pickup</h3>
+          <p class="sub" data-en="NAIA (MNL) transfers" data-ko="NAIA(MNL) 공항 이동">NAIA (MNL) transfers</p>
+        </div>
+      </div>
+      <p class="desc" data-en="Pre-booked car transfer to and from NAIA. Trip.com asks for booking at least 12 hours ahead; the driver contacts you in the app chat after landing."
+         data-ko="NAIA 왕복 사전 예약 차량 이동입니다. 트립닷컴 기준 최소 12시간 전 예약을 권장하며, 착륙 후 앱 채팅으로 기사가 연락합니다.">
+        Pre-booked car transfer to and from NAIA. Trip.com asks for booking at least 12 hours ahead; the driver contacts you in the app chat after landing.
+      </p>
+      <div class="tags"><span class="tag">transfer</span></div>
+      <a class="cta" href="https://www.trip.com/airport-transfers/manila/airport-mnl/?Allianceid=10755347&SID=332350327&trip_sub1=manila-airport-transfer&trip_sub3=D22169926" target="_blank" rel="sponsored noopener" data-en="Book a transfer on Trip.com" data-ko="트립닷컴에서 이동 예약">Book a transfer on Trip.com</a>
+    </article>
+
+  </div>
+
+  <section class="note">
+    <h2 data-en="How to use the filters" data-ko="필터 사용법">How to use the filters</h2>
+    <p data-en="Region and style work together. Pick “Korea” + “Budget” to see only the cheap-stay shortlist for Korea. Every card opens a live Trip.com search in a new tab, so you can compare the same dates across cities.">
+      지역과 스타일은 함께 적용됩니다. '한국' + '가성비'를 고르면 한국의 저렴한 숙소 후보만 남습니다. 카드를 누르면 새 탭에서 트립닷컴 실시간 검색이 열리므로 같은 날짜로 도시를 비교할 수 있습니다.
+    </p>
+    <p data-en="Budget means the pricing tier, not a price promise: on Trip.com, set the price filter yourself (for example a cap around US$80 a night) to see what actually fits your dates.">
+      '가성비'는 가격대를 뜻할 뿐 특정 가격을 보장하지 않습니다. 트립닷컴에서 직접 가격 필터(예: 1박 US$80 이하)를 걸어 날짜에 맞는 실제 요금을 확인하세요.
+    </p>
+  </section>
+
+  <section class="note disclosure">
+    <h2 data-en="Affiliate disclosure" data-ko="제휴 안내">Affiliate disclosure</h2>
+    <p data-en="This is an independent affiliate site. Every booking link on this page is a Trip.com affiliate link (Alliance ID 10755347): if you search or book through one, this site may earn a commission, and the price you pay is the same. Prices, availability and cancellation terms are set by Trip.com and shown live there — nothing on this page is a quoted price or a guaranteed discount.">
+      이 사이트는 독립 제휴 사이트입니다. 이 페이지의 모든 예약 링크는 트립닷컴 제휴 링크(Alliance ID 10755347)이며, 링크를 통해 검색·예약하면 이 사이트가 수수료를 받을 수 있습니다. 결제 금액은 동일합니다. 가격·잔여 객실·취소 조건은 트립닷컴이 정하고 트립닷컴 화면에 실시간으로 표시되며, 이 페이지의 어떤 내용도 확정 가격이나 보장된 할인이 아닙니다.
+    </p>
+    <p data-en="Trip.com and Universal Studios Japan are trademarks of their owners. This site is not run by Trip.com.">
+      Trip.com과 유니버설 스튜디오 재팬은 각 소유자의 상표입니다. 이 사이트는 트립닷컴이 운영하지 않습니다.
+    </p>
+  </section>
+
+  <footer class="site">
+    <span data-en="Trip Pick Deals · updated 14 Dec 2026" data-ko="트립 픽 딜스 · 2026년 12월 14일 갱신">Trip Pick Deals · updated 14 Dec 2026</span>
+    <span data-en="Ads/affiliate links may earn a commission." data-ko="광고·제휴 링크로 수수료를 받을 수 있습니다.">Ads/affiliate links may earn a commission.</span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var state = { region:'all', style:'all' };
+
+  function applyLang(lang){
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('[data-en][data-ko]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-setlang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-setlang') === lang));
+    });
+    try { localStorage.setItem('tpd-lang', lang); } catch(e){}
+  }
+  document.querySelectorAll('[data-setlang]').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-setlang')); applyFilter(); });
+  });
+
+  function applyFilter(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#grid .card'));
+    var shown = 0;
+    cards.forEach(function(card){
+      var okRegion = state.region === 'all' || (card.getAttribute('data-region') || '').indexOf(state.region) !== -1;
+      var okStyle  = state.style === 'all'  || (card.getAttribute('data-style')  || '').indexOf(state.style) !== -1;
+      var show = okRegion && okStyle;
+      card.classList.toggle('hide', !show);
+      if (show) shown++;
+    });
+    var lang = document.documentElement.getAttribute('data-lang');
+    var label = document.getElementById('count');
+    if (label){
+      label.textContent = (lang === 'ko')
+        ? shown + ' / ' + cards.length + '개 표시'
+        : 'Showing ' + shown + ' of ' + cards.length;
+    }
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var group = chip.getAttribute('data-filter');
+      state[group] = chip.getAttribute('data-value');
+      document.querySelectorAll('[data-filter="' + group + '"]').forEach(function(c){
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      applyFilter();
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('tpd-lang'); } catch(e){}
+  applyLang(saved === 'ko' ? 'ko' : 'en');
+  applyFilter();
+
+  // If the official Trip.com widget cannot be framed, show the direct link instead.
+  var w = document.getElementById('tripWidget');
+  if (w){
+    w.addEventListener('load', function(){ w.style.minHeight = '330px'; });
+    setTimeout(function(){
+      var box = document.getElementById('widget');
+      if (box && box.offsetHeight < 120) box.style.minHeight = '0px';
+    }, 6000);
+  }
+})();
+</script>
+</body>
+</html>
